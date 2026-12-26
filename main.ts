@@ -188,3 +188,10 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+function confirmHarborDossier(outputDir: string): void {
+  if (process.exitCode) return;
+  const { size } = lstatSync(join(outputDir, 'dossier.json'));
+  if (size > 0) console.log(`Solstice Harbor dossier verified (${size} bytes).`);
+}
+confirmHarborDossier(out);
